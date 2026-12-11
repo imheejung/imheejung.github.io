@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Heejung Cho</title>
+  <meta name="description" content="Heejung Cho — Ph.D. student in Applied AI at Sungkyunkwan University (DXLab). Multimodal learning, machine unlearning, recommender systems.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #fbfbfa;
+      --text: #1f2328;
+      --muted: #5f6368;
+      --line: #e6e6e3;
+      --accent: #1a5fb4;
+      --accent-soft: #e8f0fb;
+      --card: #ffffff;
+      --tag-journal: #0f766e;
+      --tag-journal-soft: #e6f4f2;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #15171a;
+        --text: #e8e8e6;
+        --muted: #a0a4a8;
+        --line: #2b2e33;
+        --accent: #7fb0ff;
+        --accent-soft: #1d2a3d;
+        --card: #1b1e22;
+        --tag-journal: #5fd3c4;
+        --tag-journal-soft: #163330;
+      }
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+      font-size: 16px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .wrap { max-width: 860px; margin: 0 auto; padding: 0 24px; }
+
+    /* Top nav */
+    nav {
+      position: sticky; top: 0; z-index: 10;
+      background: color-mix(in srgb, var(--bg) 88%, transparent);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--line);
+    }
+    nav .wrap { display: flex; justify-content: space-between; align-items: center; height: 56px; }
+    nav .brand { font-weight: 600; color: var(--text); }
+    nav ul { list-style: none; display: flex; gap: 22px; margin: 0; padding: 0; font-size: 14.5px; }
+    nav ul a { color: var(--muted); }
+    nav ul a:hover { color: var(--text); text-decoration: none; }
+
+    /* Hero */
+    .hero { display: grid; grid-template-columns: 1fr 200px; gap: 40px; align-items: center; padding: 56px 0 40px; }
+    .hero h1 {
+      font-family: "Source Serif 4", Georgia, serif;
+      font-size: 40px; line-height: 1.15; margin: 0 0 6px; letter-spacing: -0.01em;
+    }
+    .hero .role { color: var(--muted); margin: 0 0 18px; font-size: 15.5px; }
+    .hero p { margin: 0 0 14px; }
+    .photo {
+      width: 200px; height: 200px; border-radius: 50%;
+      background: linear-gradient(135deg, #4f7cc4, #2f9e8f);
+      display: grid; place-items: center; overflow: hidden;
+      color: #fff; font-family: "Source Serif 4", Georgia, serif; font-size: 56px;
+      box-shadow: 0 6px 24px rgba(0,0,0,.08);
+    }
+    .photo img { width: 100%; height: 100%; object-fit: cover; }
+    .links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+    .links a {
+      font-size: 13.5px; font-weight: 500;
+      padding: 6px 12px; border: 1px solid var(--line); border-radius: 999px;
+      color: var(--text); background: var(--card);
+    }
+    .links a:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
+
+    /* Sections */
+    section { padding: 28px 0; border-top: 1px solid var(--line); }
+    h2 {
+      font-family: "Source Serif 4", Georgia, serif;
+      font-size: 24px; margin: 0 0 18px; letter-spacing: -0.005em;
+    }
+    .interests { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .interest {
+      background: var(--card); border: 1px solid var(--line); border-radius: 12px;
+      padding: 14px 16px;
+    }
+    .interest b { display: block; font-weight: 600; margin-bottom: 2px; }
+    .interest span { color: var(--muted); font-size: 14.5px; }
+
+    /* News */
+    .news { list-style: none; margin: 0; padding: 0; }
+    .news li { display: grid; grid-template-columns: 92px 1fr; gap: 12px; padding: 7px 0; }
+    .news .date { color: var(--muted); font-variant-numeric: tabular-nums; font-size: 14.5px; }
+
+    /* Publications */
+    .pub {
+      display: grid; grid-template-columns: 180px 1fr; gap: 22px;
+      padding: 18px 0; border-bottom: 1px dashed var(--line);
+    }
+    .pub:last-child { border-bottom: none; }
+    .thumb {
+      position: relative; width: 180px; height: 120px; border-radius: 10px; overflow: hidden;
+      border: 1px solid var(--line);
+      background: linear-gradient(135deg, var(--accent-soft), var(--card));
+      display: grid; place-items: center;
+      color: var(--accent); font-weight: 700; font-size: 15px; letter-spacing: .04em; text-align: center;
+    }
+    .thumb.journal { background: linear-gradient(135deg, var(--tag-journal-soft), var(--card)); color: var(--tag-journal); }
+    .thumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; background: #fff; }
+    .pub-title { font-weight: 600; font-size: 16.5px; line-height: 1.4; margin: 0 0 4px; }
+    .authors { margin: 0 0 4px; font-size: 14.5px; }
+    .authors b { color: var(--text); }
+    .venue { margin: 0 0 8px; font-size: 14.5px; color: var(--muted); }
+    .badge {
+      display: inline-block; font-size: 11.5px; font-weight: 700; letter-spacing: .03em;
+      padding: 2px 8px; border-radius: 6px; margin-right: 6px; vertical-align: 1px;
+      background: var(--accent-soft); color: var(--accent);
+    }
+    .badge.journal { background: var(--tag-journal-soft); color: var(--tag-journal); }
+    .tldr { margin: 0 0 8px; font-size: 14.5px; }
+    .pub-links a { font-size: 13.5px; font-weight: 500; margin-right: 12px; }
+
+    /* Timeline (experience / education) */
+    .timeline { list-style: none; margin: 0; padding: 0; }
+    .timeline li { display: grid; grid-template-columns: 1fr auto; gap: 16px; padding: 8px 0; }
+    .timeline .what b { font-weight: 600; }
+    .timeline .what span { display: block; color: var(--muted); font-size: 14.5px; }
+    .timeline .when { color: var(--muted); font-size: 14.5px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+
+    footer { padding: 28px 0 48px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13.5px; }
+
+    @media (max-width: 680px) {
+      nav ul { gap: 14px; font-size: 13.5px; }
+      .hero { grid-template-columns: 1fr; gap: 24px; padding-top: 36px; }
+      .hero .photo { order: -1; width: 140px; height: 140px; font-size: 40px; }
+      .hero h1 { font-size: 32px; }
+      .interests { grid-template-columns: 1fr; }
+      .pub { grid-template-columns: 1fr; gap: 12px; }
+      .thumb { width: 100%; height: 160px; }
+      .news li { grid-template-columns: 76px 1fr; }
+      .timeline li { grid-template-columns: 1fr; gap: 0; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="#">Heejung Cho</a>
+    <ul>
+      <li><a href="#news">News</a></li>
+      <li><a href="#publications">Publications</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="cv.pdf">CV</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main class="wrap">
+
+  <!-- ============ HERO ============ -->
+  <header class="hero">
+    <div>
+      <h1>Heejung Cho</h1>
+      <p class="role">Ph.D. Student, Applied AI · Sungkyunkwan University</p>
+
+      <p>
+        I'm a Ph.D. student at the <a href="https://sites.google.com/view/dxlab/intro">Data eXperience Lab (DXLab)</a>,
+        Sungkyunkwan University, advised by
+        <a href="https://sites.google.com/view/dxlab/members/eunil-park-ph-d">Prof. Eunil Park</a>.
+        My research focuses on <b>multimodal learning</b> across text, vision, audio, and sensor data,
+        with an emphasis on making AI systems <b>reliable and trustworthy</b>, from
+        machine unlearning to LLM-based recommendation.
+      </p>
+      <p>
+        Alongside my research, I bring about a decade of experience as a Senior Researcher at the
+        <b>Korea Institute for Advancement of Technology (KIAT)</b>, where I plan and manage national
+        R&amp;D and HRD programs. I'm especially interested in research that connects AI methods with
+        real-world policy and practice.
+      </p>
+      <p>Feel free to reach out about research, collaboration, or just a chat :)</p>
+
+      <div class="links">
+        <a href="mailto:heejungcho@g.skku.edu">✉ Email</a>
+        <a href="cv.pdf">CV</a>
+        <!-- TODO: 아래 # 을 본인 주소로 바꾸세요. 없으면 해당 줄을 지우면 됩니다. -->
+        <a href="https://scholar.google.com/citations?user=FRn2coYAAAAJ&hl=ko">Google Scholar</a>
+        <a href="https://github.com/imheejung">GitHub</a>
+      </div>
+    </div>
+
+    <!-- 프로필 사진: images/profile.jpg 파일을 올리면 자동으로 표시됩니다 (없으면 이니셜 표시) -->
+    <div class="photo">HC<img src="images/profile.jpg" alt="Heejung Cho" onerror="this.remove()"></div>
+  </header>
+
+  <!-- ============ RESEARCH INTERESTS ============ -->
+  <section id="research">
+    <h2>Research Interests</h2>
+    <div class="interests">
+      <div class="interest">
+        <b>Multimodal Learning &amp; Retrieval</b>
+        <span>Fusion and embedding of text, vision, audio, and sensor data</span>
+      </div>
+      <div class="interest">
+        <b>Trustworthy AI &amp; Machine Unlearning</b>
+        <span>Removing targeted knowledge from (multimodal) LLMs safely</span>
+      </div>
+      <div class="interest">
+        <b>Recommender Systems</b>
+        <span>LLM-based and contrastive approaches to user preference modeling</span>
+      </div>
+      <div class="interest">
+        <b>AI for Science &amp; R&amp;D Policy</b>
+        <span>Data-driven evaluation and impact prediction of research</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ NEWS ============ -->
+  <section id="news">
+    <h2>News</h2>
+    <!-- TODO: 날짜를 'Nov 2026'처럼 월 단위로 채우면 더 생동감 있어 보입니다. 새 소식은 맨 위에 추가하세요. -->
+    <ul class="news">
+      <li><span class="date">2026</span><span>🎉 <b>ReflectRec</b> was published at <b>EMNLP 2026 (Main)</b>.</span></li>
+      <li><span class="date">2026</span><span>📄 Our paper on semantic-enriched contrastive learning for travel recommendation was published in <i>Behaviour &amp; Information Technology</i>.</span></li>
+      <li><span class="date">Mar 2026</span><span>🎓 Started my Ph.D. in Applied AI at Sungkyunkwan University.</span></li>
+      <li><span class="date">Feb 2024</span><span>Received my M.Sc. in Applied AI from Sungkyunkwan University.</span></li>
+    </ul>
+  </section>
+
+  <!-- ============ PUBLICATIONS ============ -->
+  <section id="publications">
+    <h2>Publications</h2>
+
+    <!-- 각 논문의 대표 그림을 images/ 폴더에 올리면 썸네일로 표시됩니다 (없으면 학회명 표시) -->
+    <div class="pub">
+      <div class="thumb">EMNLP<br>2026<img src="images/reflectrec.png" alt="" onerror="this.remove()"></div>
+      <div>
+        <p class="pub-title">ReflectRec: Cycle-Consistency Preference Verification for LLM-based Recommendation</p>
+        <p class="authors">D. Kim, <b>H. Cho</b>, S. Hong, E. Park</p>
+        <p class="venue"><span class="badge">EMNLP 2026</span>Proceedings of EMNLP 2026 (Main Conference)</p>
+        <p class="tldr">Verifies the user preferences an LLM infers through cycle consistency, making LLM-based recommendation more reliable.</p>
+        <p class="pub-links"><a href="https://aclanthology.org/2026.emnlp-main.1591/">[Paper]</a><!-- <a href="#">[Code]</a> --></p>
+      </div>
+    </div>
+
+    <div class="pub">
+      <div class="thumb journal">BIT<br>2026<img src="images/travel-rec.png" alt="" onerror="this.remove()"></div>
+      <div>
+        <p class="pub-title">Understanding User Preferences through Social Media: Leveraging Semantic-Enriched Contrastive Learning for Enhanced Travel Recommendations</p>
+        <p class="authors"><b>H. Cho</b>, J. Lee, E. Park<sup>†</sup></p>
+        <p class="venue"><span class="badge journal">SSCI · Q2</span>Behaviour &amp; Information Technology, 2026</p>
+        <p class="tldr">Enriches social-media signals with semantic information and uses contrastive learning to better capture travelers' preferences.</p>
+        <p class="pub-links"><a href="https://www.tandfonline.com/doi/full/10.1080/0144929X.2026.2678385">[Paper]</a></p>
+      </div>
+    </div>
+
+    <div class="pub">
+      <div class="thumb journal">EPP<br>2024<img src="images/rnd-eval.png" alt="" onerror="this.remove()"></div>
+      <div>
+        <p class="pub-title">Data-driven Analysis on the Performance Evaluation of National R&amp;D Projects in Korea</p>
+        <p class="authors"><b>H. Cho</b>, H. Ahn, E. Park<sup>†</sup></p>
+        <p class="venue"><span class="badge journal">SSCI</span>Evaluation and Program Planning, 102, 102383, 2024</p>
+        <p class="tldr">Analyzes performance-evaluation data from Korea's national R&amp;D projects to identify what drives project outcomes.</p>
+        <p class="pub-links"><a href="https://www.sciencedirect.com/science/article/abs/pii/S014971892300160X">[Paper]</a></p>
+      </div>
+    </div>
+
+    <p class="venue" style="margin-top:8px;"><sup>†</sup> Corresponding author</p>
+  </section>
+
+  <!-- ============ EXPERIENCE ============ -->
+  <section id="experience">
+    <h2>Experience</h2>
+    <ul class="timeline">
+      <li>
+        <div class="what"><b>Senior Researcher</b><span>Korea Institute for Advancement of Technology (KIAT) · Planning and management of national R&amp;D and HRD programs</span></div>
+        <div class="when">Dec 2016 – Present</div>
+      </li>
+    </ul>
+  </section>
+
+  <!-- ============ EDUCATION ============ -->
+  <section id="education">
+    <h2>Education</h2>
+    <ul class="timeline">
+      <li>
+        <div class="what"><b>Ph.D. in Applied Artificial Intelligence</b><span>Sungkyunkwan University · Advisor: Prof. Eunil Park</span></div>
+        <div class="when">Mar 2026 – Present</div>
+      </li>
+      <li>
+        <div class="what"><b>M.Sc. in Applied Artificial Intelligence</b><span>Sungkyunkwan University</span></div>
+        <div class="when">Feb 2022 – Feb 2024</div>
+      </li>
+      <li>
+        <div class="what"><b>B.B.A. in Business Administration</b><span>Dongguk University</span></div>
+        <div class="when">Mar 2012 – Feb 2017</div>
+      </li>
+    </ul>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">© 2026 Heejung Cho · Last updated Dec 2026</div>
+</footer>
+
+</body>
+</html>
